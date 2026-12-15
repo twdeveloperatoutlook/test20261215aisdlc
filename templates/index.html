@@ -35,6 +35,12 @@
 
               <form method="post" action="{{ url_for('index') }}" novalidate>
                 <div class="form-fields">
+                  <div class="field field-wide">
+                    <label for="name">姓名 <span>NAME</span></label>
+                    <div class="input-wrap">
+                      <input id="name" name="name" type="text" maxlength="50" autocomplete="name" placeholder="例如 王小明" value="{{ name_input }}">
+                    </div>
+                  </div>
                   <div class="field">
                     <label for="height">身高 <span>HEIGHT</span></label>
                     <div class="input-wrap">
@@ -61,6 +67,7 @@
             {% if result %}
               <section class="result-panel {{ result.tone }}" aria-labelledby="result-title" aria-live="polite">
                 <span class="panel-kicker">YOUR RESULT / 計算結果</span>
+                {% if name_input %}<p class="result-name">{{ name_input }} 的 BMI</p>{% endif %}
                 <div class="result-main">
                   <span class="result-number">{{ result.bmi }}</span>
                   <span class="result-unit">BMI</span>
